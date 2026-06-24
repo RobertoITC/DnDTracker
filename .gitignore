@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Build output
+.svelte-kit/
+build/
+dist/
+
+# Editor
+.idea/
+.vscode/
+
+# Claude session files
+.claude/
+
+# OS
+.DS_Store

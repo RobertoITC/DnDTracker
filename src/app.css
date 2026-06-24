@@ -1,0 +1,111 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+	:root {
+		--color-parchment: #f5e6c8;
+		--color-gold: #d4af37;
+		--color-crimson: #8b1a1a;
+	}
+
+	* {
+		box-sizing: border-box;
+	}
+
+	html {
+		scroll-behavior: smooth;
+	}
+
+	body {
+		background-color: #0a0a0f;
+		color: #f5e6c8;
+		font-family: 'Crimson Text', Georgia, serif;
+		min-height: 100vh;
+		background-image:
+			radial-gradient(ellipse at 20% 50%, rgba(139, 26, 26, 0.08) 0%, transparent 50%),
+			radial-gradient(ellipse at 80% 20%, rgba(212, 175, 55, 0.05) 0%, transparent 40%);
+	}
+
+	h1, h2, h3, h4 {
+		font-family: 'Cinzel', Georgia, serif;
+	}
+}
+
+@layer components {
+	.card-stone {
+		@apply bg-stone-900/80 border border-stone-700/50 rounded-xl backdrop-blur-sm;
+	}
+
+	.card-active {
+		@apply bg-stone-800/90 border border-gold/60 rounded-xl backdrop-blur-sm;
+		box-shadow: 0 0 20px rgba(212, 175, 55, 0.15), 0 0 40px rgba(212, 175, 55, 0.05);
+	}
+
+	.btn-gold {
+		@apply bg-gold/20 hover:bg-gold/30 border border-gold/50 hover:border-gold text-gold font-medium px-4 py-2 rounded-lg transition-all duration-200 active:scale-95;
+	}
+
+	.btn-crimson {
+		@apply bg-crimson/20 hover:bg-crimson/40 border border-crimson/50 hover:border-crimson-light text-red-300 hover:text-red-200 font-medium px-3 py-1.5 rounded-lg transition-all duration-200 active:scale-95;
+	}
+
+	.btn-ghost {
+		@apply hover:bg-stone-700/50 text-stone-400 hover:text-parchment px-3 py-1.5 rounded-lg transition-all duration-200 active:scale-95;
+	}
+
+	.hp-bar {
+		@apply h-2 rounded-full transition-all duration-500 ease-out;
+	}
+
+	.divider-rune {
+		@apply flex items-center gap-3 text-stone-600 text-sm my-4;
+	}
+
+	.divider-rune::before,
+	.divider-rune::after {
+		content: '';
+		@apply flex-1 border-t border-stone-700/60;
+	}
+
+	.stat-badge {
+		@apply flex flex-col items-center justify-center bg-stone-800/60 border border-stone-700/40 rounded-lg px-3 py-2;
+	}
+
+	.stat-value {
+		@apply font-bold text-parchment text-lg leading-none;
+		font-family: 'Cinzel', serif;
+	}
+
+	.stat-label {
+		@apply text-stone-500 text-xs uppercase tracking-wider mt-1;
+	}
+}
+
+@layer utilities {
+	.text-shadow-gold {
+		text-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+	}
+
+	.text-shadow-crimson {
+		text-shadow: 0 0 15px rgba(139, 26, 26, 0.8);
+	}
+
+	.scrollbar-thin {
+		scrollbar-width: thin;
+		scrollbar-color: #44403c #1c1917;
+	}
+
+	.scrollbar-thin::-webkit-scrollbar {
+		width: 4px;
+	}
+
+	.scrollbar-thin::-webkit-scrollbar-track {
+		background: #1c1917;
+	}
+
+	.scrollbar-thin::-webkit-scrollbar-thumb {
+		background: #44403c;
+		border-radius: 2px;
+	}
+}
